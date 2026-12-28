@@ -72,7 +72,8 @@ type AliorClient(username, password, ?args, ?page: IPage, ?isSignedIn, ?isTest) 
         typet p "xpath///input[@id='password']" passwordValue.Value
         click p "xpath///button[@id='password-submit']"
         click p "xpath///button[contains(text(),'One-time access')]"
-        waitSelector p "xpath///*[contains(text(),'My wallet')]" |> ignore // we wait for the main page to load after logging in
+        // the main page loads only after the user approves the login on their phone
+        waitSelectorWithCustomTimeOut p "xpath///*[contains(text(),'My wallet')]" (5 * 60 * 1000) |> ignore
         sleep 2
         signedIn <- true
 

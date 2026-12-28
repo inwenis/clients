@@ -80,6 +80,10 @@ let waitSelector (p: IPage) xpath =
     printfn "waitSelector \"%s\"" xpath
     p.WaitForSelectorAsync xpath |> runSync
 
+let waitSelectorWithCustomTimeOut (p: IPage) xpath (timeoutMs: int) =
+    printfn "waitSelector \"%s\" (timeout=%i ms)" xpath timeoutMs
+    p.WaitForSelectorAsync(xpath, WaitForSelectorOptions(Timeout = timeoutMs)) |> runSync
+
 let getText (e: IElementHandle) =
     // GetPropertyAsync returns an IJSHandle; `|> string` would yield its ToString()
     // which is "JSHandle:<value>" - poisoning every text comparison. JsonValueAsync
