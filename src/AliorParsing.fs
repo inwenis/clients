@@ -4,7 +4,7 @@ open System
 open System.Text
 open System.IO
 open FSharp.Data
-open Utils
+open System.Text.RegularExpressions
 
 
 type TransactionsAliorCsv = CsvProvider<
@@ -47,14 +47,14 @@ let private parseFile fullFileName lines =
     let extractDateTime (fullFileName:string) =
         // sample file name - Historia_Operacji_2024-07-21_11-18-31.csv.CSV
         // somehow the extension is ".csv.CSV"
-        let dateTime = regexExtract "\d{4}-\d{2}-\d{2}_\d{2}-\d{2}-\d{2}" fullFileName
+        let dateTime = Regex.Match(fullFileName, "\d{4}-\d{2}-\d{2}_\d{2}-\d{2}-\d{2}").Value
         DateTimeOffset.ParseExact(dateTime, "yyyy-MM-dd_HH-mm-ss", null)
 
     let header1, header2, rows =
         match lines with
         | header1 :: header2 :: rows -> header1, header2, rows
         | _ -> failwithf "invalid file %s" fullFileName
-    let product = regexExtract "\d{26}" header1 // product aka. account number
+    let product = Regex.Match(header1, "\d{26}").Value // product aka. account number
     header2 :: rows
     |> String.concat "\n"
     |> TransactionsAliorCsv.Parse

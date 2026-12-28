@@ -20,23 +20,18 @@ dotnet tool install paket
 dotnet tool restore
 dotnet paket init
 dotnet paket add FSharp.Data    --project .\src\myFirstProj.fsproj
-dotnet paket add PuppeteerSharp --project .\src\myFirstProj.fsproj
 
 ""                                           >> paket.dependencies
-"github inwenis/clients src/Utils.fs"        >> paket.dependencies
 "github inwenis/clients src/AliorParsing.fs" >> paket.dependencies
 
 ""                                           >> src/paket.references
-"File:Utils.fs"                              >> src/paket.references
 "File:AliorParsing.fs"                       >> src/paket.references
 
 dotnet paket install
 dotnet paket restore
 
 "#r `"nuget: FSharp.Data, 6.4.0`""                                                                >> src/script.fsx
-"#r `"nuget: PuppeteerSharp, 20.2.2`""                                                            >> src/script.fsx
 ""                                                                                                >> src/script.fsx
-"#load `"../paket-files/inwenis/clients/src/Utils.fs`""                                           >> src/script.fsx
 "#load `"../paket-files/inwenis/clients/src/AliorParsing.fs`""                                    >> src/script.fsx
 ""                                                                                                >> src/script.fsx
 "open AliorParsing"                                                                               >> src/script.fsx
